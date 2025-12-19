@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛍️ SuperStore | Tienda Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header fijo -->
+    <header class="main-header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="welcome-msg">
+                        <i class="fas fa-shipping-fast"></i>
+                        <span>Envío gratis en compras mayores a $500</span>
+                    </div>
+                    <div class="top-links">
+                        <a href="#"><i class="fas fa-headset"></i> Centro de Ayuda</a>
+                        <a href="#"><i class="fas fa-user"></i> Mi Cuenta</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-main">
+            <div class="container">
+                <div class="header-main-content">
+                    <!-- Logo -->
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h1>SuperStore</h1>
+                            <p class="tagline">Tu tienda de confianza</p>
+                        </div>
+                    </div>
+
+                    <!-- Barra de búsqueda -->
+                    <div class="search-container">
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Buscar productos, marcas y más...">
+                            <button class="search-btn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        <div class="search-categories">
+                            <span>Electrónica</span>
+                            <span>Hogar</span>
+                            <span>Ropa</span>
+                            <span>Deportes</span>
+                        </div>
+                    </div>
+
+                    <!-- Acciones del usuario -->
+                    <div class="user-actions">
+                        <div class="action-item">
+                            <i class="fas fa-user"></i>
+                            <span>Mi Cuenta</span>
+                        </div>
+                        <div class="action-item">
+                            <i class="fas fa-heart"></i>
+                            <span>Favoritos</span>
+                        </div>
+                        <div class="action-item cart-icon-container" id="cartToggle">
+                            <div class="cart-icon-wrapper">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span class="cart-badge" id="cartBadge">0</span>
+                            </div>
+                            <span>Carrito</span>
+                        </div>
+                    </div>
+
+                    <!-- Menú móvil -->
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navegación principal -->
+        <nav class="main-nav">
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="#" class="active"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="#"><i class="fas fa-bolt"></i> Ofertas Flash</a></li>
+                    <li><a href="#"><i class="fas fa-fire"></i> Más Vendidos</a></li>
+                    <li><a href="#"><i class="fas fa-star"></i> Nuevos</a></li>
+                    <li><a href="#"><i class="fas fa-tag"></i> Cupones</a></li>
+                    <li><a href="#"><i class="fas fa-headphones"></i> Servicio</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Panel lateral del carrito (oculto por defecto) -->
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Mi Carrito</h3>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="cart-content">
+            <!-- Estado vacío -->
+            <div class="empty-cart" id="emptyCart">
+                <div class="empty-cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h4>Tu carrito está vacío</h4>
+                <p>¡Añade productos desde el catálogo!</p>
+                <button class="btn-continue-shopping" id="continueShoppingBtn">
+                    <i class="fas fa-shopping-bag"></i> Seguir Comprando
+                </button>
+            </div>
+
+            <!-- Items del carrito -->
+            <div class="cart-items" id="cartItems">
+                <!-- Items se cargarán dinámicamente -->
+            </div>
+
+            <!-- Resumen del carrito -->
+            <div class="cart-summary" id="cartSummary">
+                <div class="summary-section">
+                    <h5>Resumen del Pedido</h5>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Envío</span>
+                        <span id="shipping">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Descuento</span>
+                        <span class="discount" id="discount">-$0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="total">$0.00</span>
+                    </div>
+                </div>
+
+                <!-- Cupón -->
+                <div class="coupon-section">
+                    <div class="coupon-input">
+                        <input type="text" id="couponInput" placeholder="Código de descuento">
+                        <button class="btn-apply" id="applyCouponBtn">Aplicar</button>
+                    </div>
+                    <div class="coupon-message" id="couponMessage"></div>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="cart-actions">
+                    <button class="btn-view-cart" onclick="window.location.href='cart.html'">
+                        <i class="fas fa-eye"></i> Ver Carrito Completo
+                    </button>
+                    <button class="btn-checkout" id="checkoutBtn">
+                        <i class="fas fa-lock"></i> Proceder al Pago
+                    </button>
+                </div>
+
+                <!-- Métodos de pago -->
+                <div class="payment-methods">
+                    <p><i class="fas fa-shield-alt"></i> Pago 100% Seguro</p>
+                    <div class="payment-icons">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-amex"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Overlay para el carrito -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <!-- Banner principal -->
+        <section class="hero-banner">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h2>Gran Venta de Verano</h2>
+                        <p>Hasta 70% de descuento en productos seleccionados</p>
+                        <button class="btn-shop-now">
+                            <i class="fas fa-shopping-bag"></i> Comprar Ahora
+                        </button>
+                    </div>
+                    <div class="hero-image">
+                        <!-- Imagen de fondo en CSS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filtros y ordenamiento -->
+        <section class="filters-section">
+            <div class="container">
+                <div class="filters-container">
+                    <!-- Filtros de categoría -->
+                    <div class="category-filters">
+                        <button class="filter-btn active" data-category="all">
+                            <i class="fas fa-th-large"></i> Todos
+                        </button>
+                        <button class="filter-btn" data-category="electronics">
+                            <i class="fas fa-laptop"></i> Electrónica
+                        </button>
+                        <button class="filter-btn" data-category="home">
+                            <i class="fas fa-home"></i> Hogar
+                        </button>
+                        <button class="filter-btn" data-category="clothing">
+                            <i class="fas fa-tshirt"></i> Ropa
+                        </button>
+                        <button class="filter-btn" data-category="sports">
+                            <i class="fas fa-running"></i> Deportes
+                        </button>
+                    </div>
+
+                    <!-- Ordenamiento -->
+                    <div class="sort-options">
+                        <select id="sortSelect" class="sort-select">
+                            <option value="default">Ordenar por: Destacados</option>
+                            <option value="price-asc">Precio: Menor a Mayor</option>
+                            <option value="price-desc">Precio: Mayor a Menor</option>
+                            <option value="rating">Mejor Calificados</option>
+                            <option value="newest">Más Nuevos</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Productos -->
+        <section class="products-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-boxes"></i> Productos Destacados</h2>
+                    <div class="products-count">
+                        <span id="productsCount">10</span> productos encontrados
+                    </div>
+                </div>
+
+                <!-- Grid de productos -->
+                <div class="products-grid" id="productsGrid">
+                    <!-- Productos se cargarán dinámicamente -->
+                </div>
+
+                <!-- Estado vacío -->
+                <div class="empty-state" id="emptyProducts">
+                    <i class="fas fa-search"></i>
+                    <h3>No se encontraron productos</h3>
+                    <p>Intenta con otros filtros o términos de búsqueda</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banner promocional -->
+        <section class="promo-banner">
+            <div class="container">
+                <div class="promo-content">
+                    <div class="promo-text">
+                        <h3>¡Envío Gratis!</h3>
+                        <p>En todas las compras mayores a $500</p>
+                    </div>
+                    <div class="promo-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Información -->
+                <div class="footer-section">
+                    <h4><i class="fas fa-info-circle"></i> Sobre Nosotros</h4>
+                    <p>SuperStore es tu tienda online de confianza con los mejores precios y productos de calidad.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Enlaces rápidos -->
+                <div class="footer-section">
+                    <h4><i class="fas fa-link"></i> Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Productos</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Ofertas</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Información de contacto -->
+                <div class="footer-section">
+                    <h4><i class="fas fa-phone"></i> Contacto</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> contacto@superstore.com</li>
+                        <li><i class="fas fa-phone"></i> +52 55 1234 5678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Ciudad de México</li>
+                    </ul>
+                </div>
+
+                <!-- Métodos de pago -->
+                <div class="footer-section">
+                    <h4><i class="fas fa-credit-card"></i> Pagos Seguros</h4>
+                    <div class="payment-methods-footer">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-amex"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <p class="security-info">
+                        <i class="fas fa-shield-alt"></i> Tu información está 100% protegida
+                    </p>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="footer-bottom">
+                <p>© 2024 SuperStore. Todos los derechos reservados.</p>
+                <p class="cart-total-info">
+                    Carrito: <span id="footerCartTotal">$0.00</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
